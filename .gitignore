@@ -1,0 +1,25 @@
+# Build output
+.gradle/
+build/
+.kotlin/
+*.apk
+*.aab
+*.iml
+.idea/
+.DS_Store
+
+# Local machine / personal configuration (never commit)
+local.properties
+bridge.local.properties
+*.local.properties
+
+# Signing material and secrets (never commit)
+# Java keystores (any case)
+*.[jJ][kK][sS]
+*.keystore
+*.p12
+*.pem
+*.b64
+keystore-password*
+signing/
+.env

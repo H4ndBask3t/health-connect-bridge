@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B4A"/><stop offset="1" stop-color="#FFB547"/></linearGradient>
+</defs>
+<g>
+<path d="M34.60,32.45 A29.0,29.0 0 0 1 81.25,44.08" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.2"/>
+<path d="M73.40,75.55 A29.0,29.0 0 0 1 26.75,63.92" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.2"/>
+<path d="M83.30,49.72 L85.95,42.37 L76.55,45.79 Z" fill="#000000" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
+<path d="M24.70,58.28 L22.05,65.63 L31.45,62.21 Z" fill="#000000" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
+<path d="M43,31 L43,43" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/>
+<path d="M50,30 L50,43" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/>
+<path d="M57,31 L57,43" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/>
+<path d="M43,43 Q43,52 50,52 Q57,52 57,43" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/>
+<path d="M50,52 L50,77" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+<path d="M53.5,66 C53,51 60,42 75,39 C76.5,54 68,63.5 53.5,66 Z" fill="#000000"/>
+</g></svg>

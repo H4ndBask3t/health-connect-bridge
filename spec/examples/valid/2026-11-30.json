@@ -1,0 +1,13 @@
+{
+  "spec": 1,
+  "date": "2026-11-30",
+  "v": 1796100000,
+  "source": "my-assistant",
+  "meals": [
+    {"type": "breakfast", "kcal": 182, "protein_g": 37, "name": "Greek yogurt and berries"},
+    {"type": "lunch", "kcal": 210, "protein_g": 19, "carbs_g": 22, "fat_g": 4, "fiber_g": 3, "sodium_mg": 480, "sugar_g": 6},
+    {"type": "dinner", "kcal": 1310, "protein_g": 64, "time": "19:15"},
+    {"type": "snack", "kcal": 150},
+    {"type": "snack", "kcal": 90}
+  ]
+}

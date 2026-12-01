@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-28",
+  "v": 1796000000,
+  "meals": [
+    {"type": "breakfast", "kcal": 182, "protein_g": 37},
+    {"type": "dinner", "kcal": 1310, "protein_g": 64, "carbs_g": null}
+  ]
+}

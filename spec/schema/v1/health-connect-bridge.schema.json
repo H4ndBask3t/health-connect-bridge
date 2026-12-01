@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/H4ndBask3t/health-connect-bridge/main/spec/schema/v1/health-connect-bridge.schema.json",
+  "title": "Health Connect Bridge payload, spec version 1",
+  "description": "One day of per-meal nutrition totals (a 'day' document), or several days at once (a 'bundle'). Inbox files (YYYY-MM-DD.json) MUST be a single day; bundles are accepted from web URLs, intents and the share sheet. Unknown properties are allowed and ignored by readers (forward compatibility); writers SHOULD NOT invent new ones (see SPEC.md, Extension points).",
+  "if": { "type": "object", "required": ["days"] },
+  "then": { "$ref": "#/$defs/bundle" },
+  "else": { "$ref": "#/$defs/day" },
+  "$defs": {
+    "specVersion": {
+      "description": "Spec major version. Absent means 1 (files written for app v6 and earlier have no 'spec' field).",
+      "type": "integer",
+      "const": 1
+    },
+    "day": {
+      "type": "object",
+      "required": ["date", "meals"],
+      "properties": {
+        "$schema": { "type": "string" },
+        "spec": { "$ref": "#/$defs/specVersion" },
+        "date": {
+          "description": "Local calendar date of the meals, YYYY-MM-DD. For inbox files it MUST equal the file name.",
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "v": {
+          "description": "Version of this day. Use the current Unix time in seconds when generating the file. A day is only (re)written when v is higher than the last version written for that date. If absent, readers use the file's modification time (inbox) or the current time (links, intents).",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "source": {
+          "description": "Optional free-text name of the writer (e.g. 'my-assistant'). Informational only.",
+          "type": "string",
+          "maxLength": 64
+        },
+        "meals": {
+          "description": "Per-meal totals for the whole day. A correction MUST contain the complete day again: meals left out are deleted.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 24,
+          "items": { "$ref": "#/$defs/meal" }
+        }
+      }
+    },
+    "meal": {
+      "type": "object",
+      "required": ["type", "kcal"],
+      "properties": {
+        "type": {
+          "description": "Meal slot. At most 6 entries of the same type per day; repeats are numbered in order (snack, snack-2, ...).",
+          "enum": ["breakfast", "lunch", "dinner", "snack"]
+        },
+        "kcal":      { "description": "Energy, kilocalories (required).", "type": "number", "minimum": 0, "maximum": 100000 },
+        "protein_g": { "description": "Protein, grams.",            "type": ["number", "null"], "minimum": 0, "maximum": 100000 },
+        "carbs_g":   { "description": "Total carbohydrate, grams.", "type": ["number", "null"], "minimum": 0, "maximum": 100000 },
+        "fat_g":     { "description": "Total fat, grams.",          "type": ["number", "null"], "minimum": 0, "maximum": 100000 },
+        "fiber_g":   { "description": "Dietary fiber, grams.",      "type": ["number", "null"], "minimum": 0, "maximum": 100000 },
+        "sugar_g":   { "description": "Sugar, grams.",              "type": ["number", "null"], "minimum": 0, "maximum": 100000 },
+        "sodium_mg": { "description": "Sodium, milligrams.",        "type": ["number", "null"], "minimum": 0, "maximum": 100000000 },
+        "name": {
+          "description": "Optional short label shown in health apps, e.g. 'Oatmeal with berries'.",
+          "type": "string",
+          "maxLength": 100
+        },
+        "time": {
+          "description": "Optional local start time HH:MM (24 h). Default: breakfast 07:00, lunch 12:00, dinner 18:30, snack 21:00. Each record lasts 30 minutes.",
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        }
+      }
+    },
+    "bundle": {
+      "type": "object",
+      "required": ["days"],
+      "properties": {
+        "$schema": { "type": "string" },
+        "spec": { "$ref": "#/$defs/specVersion" },
+        "source": { "type": "string", "maxLength": 64 },
+        "days": {
+          "description": "Up to 62 day documents with distinct dates.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 62,
+          "items": { "$ref": "#/$defs/day" }
+        }
+      }
+    }
+  }
+}

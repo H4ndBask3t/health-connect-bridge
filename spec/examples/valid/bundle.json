@@ -1,0 +1,7 @@
+{
+  "spec": 1,
+  "days": [
+    {"date": "2026-11-29", "v": 1796050000, "meals": [{"type": "lunch", "kcal": 640, "protein_g": 30}]},
+    {"date": "2026-11-30", "v": 1796100000, "meals": [{"type": "breakfast", "kcal": 300}, {"type": "dinner", "kcal": 800}]}
+  ]
+}
